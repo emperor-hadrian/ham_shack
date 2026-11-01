@@ -10,6 +10,7 @@
 * RX image-reject demo: https://www.desmos.com/calculator/maszbj538v
 * Practical electronics for inventors: https://archive.org/details/fe_Practical_Electronics_For_Inventors/page/150/mode/1up
 * Circuit solver: https://onlinecircuitsolver.com/
+* L Calculator: https://coil32.net
 
 ## Design software
 
@@ -43,7 +44,7 @@ https://ombhatia99.github.io/Oscillator-Vlab/RC%20Phase%20Shift%20Oscillator/mai
 
 Two stage RC lowpass filter to shift phase 45 degrees per stage
 degrees = atan(Xc/R) where `Xc` is the imaginary reactance of the capacitor. 45 degrees is simple because that is where `Xc = R`
-Starting with an arbitrary R value of 8K (10K pot with adjustment margin), `1/(wC)=10K`, solve for C: `C=1/(w*8K)`, plug in numbers: `C=1/(700Hz*2pi*8K)=28.4nF`. Actual values are rounded to a standard value of 27nF.
+Starting with an arbitrary R value of 8K (10K pot with adjustment margin), `1/(wC)=8K`, solve for C: `C=1/(w*8K)`, plug in numbers: `C=1/(700Hz*2pi*8K)=28.4nF`. Actual values are rounded to a standard value of 27nF.
 The circuit solver website was used to verify this solution as well as finding the loss to be 9.5dB. An amplifier before the network will be given a max gain of 11 (adjustable) which will compensate for this.
 
 ## Transmitter
@@ -54,10 +55,15 @@ The filter can have some ripple in the passband which is fine, but it must have 
 ## VFOs
 
 There are 2 VFOs, both voltage controlled by a microcontroller. The digital display shows the frequency of VFO A.
-Discrete logic ICs will be used to frequency-count all VFOs which will be read by the microcontroller in a feedback loop to adjust the control voltages.
+Discrete logic ICs will be used to frequency-count both VFOs which will be read by the microcontroller in a feedback loop to adjust the control voltages.
 The timing reference will be a crystal oscillator, possibly GPS in the future.
 
 | Name | Freq range (MHz) | Purpose |
 | - | - | - |
 | VFO A | 1.8 - 29.7 | TX |
 | VFO B | 2 x 1.7993 - 2 x 29.6993 | RX LO for 700 Hz sidetone |
+
+### Counter math
+
+Bith VFOs 
+TX: 30Mcounts / 2, RX: 60Mcounts / 4 = 24 bit counter for 1 second.
