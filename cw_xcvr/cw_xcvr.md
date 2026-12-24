@@ -36,7 +36,13 @@ Need to phase shift sidetone by 90 degrees, very important to have same amplitud
 
 ### Mixer design
 
-A BJT amplifier which can be shorted by another BJT
+Diode ring mixer with RF and AF transformers
+Diode ring desctiption: https://hevirred.blogspot.com/2017/08/diode-ring-mixer.html
+Toroid tool: https://toroids.info/FT50-75.php, discord user (pyth0n_master) says to have the reactance of each coil be a MINIMUM of 4x the impedance at the lowest frequency.
+
+RF Transformers: Z = 500 ohm, Fmin = 1.8 MHz
+For frequency range, FT50-75 toroid was selected using toroid tool
+Zmin at 1.8 MHz = 4 * 500 ohm = 2 Kohm, toroid tool gives 8 turns for each winding (1:1 so its the same)
 
 ### Audio 90 degree phase shift
 

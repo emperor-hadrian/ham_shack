@@ -60,10 +60,10 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -140,7 +140,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.5,
+        "min_clearance": 0.2,
         "min_connection": 0.2,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -665,7 +665,7 @@
         "uuid": "015ad53e-0f83-4a1f-89cd-47fe75c1d6f4"
       }
     ],
-    "used_designators": "C1,C5-6,C12,C16,R4,R7,R9-13,R17-20,RV1-2,U1-6,U10-11,U15",
+    "used_designators": "C1,C5-6,C12,C16-17,R4,R7,R9-13,R17-22,RV1-2,U1-6,U10-11,U15",
     "variants": []
   },
   "sheets": [

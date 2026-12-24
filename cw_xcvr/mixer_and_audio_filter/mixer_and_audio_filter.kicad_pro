@@ -63,7 +63,7 @@
           "min_clearance": 0.5,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -144,7 +144,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -678,7 +678,7 @@
         "uuid": "07c96eeb-3dd3-4c5a-a390-09b7b0b70e61"
       }
     ],
-    "used_designators": "C21-23,L9,Q6-7,R26-27,R29,U1",
+    "used_designators": "C21-25,D1-4,L1,L9,Q6-8,R26-30,T1-2,U1-4",
     "variants": []
   },
   "sheets": [
