@@ -4,3 +4,4 @@
 | - | - | - | - | - | - | - | - |
 | RX Mixer / Audio filter | Trust me bro | Yes | Yes | Yes | - | - | - |
 | RX | Yes | Yes | Yes | Yes | - | - | - |
+| TX | Yes | Yes | Yes | Yes | - | - | - |

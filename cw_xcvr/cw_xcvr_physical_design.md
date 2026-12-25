@@ -11,5 +11,6 @@ Main
 	TX
 	VFO TX
 	VFO Calibration counters/reference
-	LPF Module (easily detachable / standalone)
+	LPF Module
+	TX Z Meter
 ```

@@ -9,6 +9,7 @@
 * IQ Mixing video: https://www.microwaves101.com/encyclopedias/i-q-mixers
 * RX image-reject demo: https://www.desmos.com/calculator/maszbj538v
 * Practical electronics for inventors: https://archive.org/details/fe_Practical_Electronics_For_Inventors/page/150/mode/1up
+* Smith chart: https://onlinesmithchart.com
 * Circuit solver: https://onlinecircuitsolver.com/
 * L Calculator: https://coil32.net
 
@@ -21,7 +22,7 @@
 
 * Multi-band from 160m to 10m
 * The ONLY digital part will be the calibration/tuning for the VFOs relative to a crystal or maybe GPS in the future.
-* Output power 50W
+* Output power 100W
 * Reciever input close to 50 ohms (idk if this is important, seems good though to make reciever efficient)
 * 700 Hz sidetone (fixed by hardware)
 
@@ -55,8 +56,21 @@ The circuit solver website was used to verify this solution as well as finding t
 
 ## Transmitter
 
-VFO TX -> Power MOSFETs -> Chebyshev LPF to remove harmonics (selectable by band)
-The filter can have some ripple in the passband which is fine, but it must have a steep cutoff to reduce harmonics.
+Based on: https://qrp-labs.com/qcx/qro.html
+
+Topology: VFO TX -> Phase splitting transformer -> Power MOSFETs -> 1:48 impedance transformation -> 7th order LPF to remove harmonics (selectable by band).
+
+6x IRF510 MOSFETs will be used in a class C near-100% duty cycle amplifier with 3 per phase. The drain (RF Hot) is connected to the heat sink tabs, so insulated hardware is needed to attach to heat sinks.
+
+Transformers: Bifilar (T2 in 2nd circuit) will /4 impedance. T3 (regular transformer) will instead be 2:7 turns or 4:49 impedance. Result: 50 Ohms / (4 * (49 / 4)) = 1.02 Ohms.
+
+The MOSFETs have a resistance of about 0.5 Ohms each or 0.17 total (3 per phase) so the total resistance will be 1.2 Ohms.
+
+Assume 12V DC supply. 12/1.2 = 10 A or 120 W. That is for the output + dissipation in the FETs. The output power will be 10 A ^ 2 * 1.02 Ohms = 102 W. Good.
+
+HOWEVER this is the magnitude of a square wave some of which will be returned by the LPF. To find the peak output voltage on the other side of the LPF (assume only fundamental goes through) the Fourier series for a square wave must be used. According to https://www.desmos.com/calculator/baqmhg0orv the pure sine has a peak amplitude of 1.27 times the input square wave amplitude.
+
+The power ratio would be (1.27 ^ 2) / 2 = 0.8. the /2 is because the RMS voltage should be used instead of peak. So for a DC assumption from earlier of 104 W the output will be 81 W.
 
 ## VFOs
 
@@ -66,10 +80,31 @@ The timing reference will be a crystal oscillator, possibly GPS in the future.
 
 | Name | Freq range (MHz) | Purpose |
 | - | - | - |
-| VFO A | 1.8 - 29.7 | TX |
+| VFO A | 2 x 1.8 - 2 x 29.7 | TX |
 | VFO B | 2 x 1.7993 - 2 x 29.6993 | RX LO for 700 Hz sidetone |
+
+The TX VFO is double frequency so that the output Z meter can perform IQ mixing to find the load impedance.
+
+The RX VFO is also double frequency for RX IQ mixing.
+
+### Colpitts oscillator
+
+Good resource: https://www.scribd.com/document/606555324/Hartley-ColpittsOscillator
+2N3904 NPN BJT: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf
+
+Oscillation will occur when the loop gain is >= 1 and the phase shift is exactly 360 degrees (180 degrees with inverting amplifier).
+
+DC setting (Q point): Power = 5V. I have to figure out the output and input impedances, and set the gain to be a bit higher then 1.
+
+Want Q point to be between V+ and Vsat. Use voltage divider base bias with much higher current then base current.
 
 ### Counter math
 
 Bith VFOs 
 TX: 30Mcounts / 2, RX: 60Mcounts / 4 = 24 bit counter for 1 second.
+
+## LPF, 7th order
+
+The filter can have some ripple in the passband which is fine, but it must have a steep cutoff to reduce harmonics.
+
+Values for each band: https://qrp-labs.com/images/lpfkit/gqrplpf.pdf
