@@ -1707,8 +1707,8 @@
 					)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
+			(property "Footprint" "custom_footprint_library:vfo_connections"
+				(at 0 -8.382 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1852,6 +1852,26 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Both inductors using FT50-75 toroids"
+		(exclude_from_sim no)
+		(at 60.198 54.356 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3d61a628-5546-4603-be99-045746730570")
+	)
+	(text "Header pin order:\n\nV+\nGND\nV_tune\nEnable\nGND\nOutput"
+		(exclude_from_sim no)
+		(at 69.342 24.892 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "51f2aa8d-9c43-4c72-985f-4099e61f54bb")
+	)
 	(text "In ->"
 		(exclude_from_sim no)
 		(at 180.594 67.818 0)
@@ -1871,6 +1891,16 @@
 			)
 		)
 		(uuid "c8148a8c-979b-43c5-8693-f43325c528a4")
+	)
+	(text "This probably will be shorted"
+		(exclude_from_sim no)
+		(at 210.312 81.026 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cc931259-e3f3-4f8f-a0d1-a1a835ec5832")
 	)
 	(text "<- Out"
 		(exclude_from_sim no)
@@ -1971,6 +2001,12 @@
 		(uuid "24355032-3a19-466a-8d1e-6934f8d4cabd")
 	)
 	(junction
+		(at 162.56 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "29076350-d0ad-4780-823e-3ec6ace11d13")
+	)
+	(junction
 		(at 127 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2029,6 +2065,16 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f31ce63e-f47f-41b3-837b-02af5a174cd4")
+	)
+	(wire
+		(pts
+			(xy 162.56 35.56) (xy 191.77 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "050836d6-0c81-49fd-8331-301b16445ce3")
 	)
 	(wire
 		(pts
@@ -2242,6 +2288,16 @@
 	)
 	(wire
 		(pts
+			(xy 162.56 43.18) (xy 162.56 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3580d2f8-2aa5-4cc8-9c79-96d64848bd2d")
+	)
+	(wire
+		(pts
 			(xy 191.77 83.82) (xy 176.53 83.82)
 		)
 		(stroke
@@ -2282,7 +2338,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 35.56) (xy 191.77 35.56)
+			(xy 142.24 35.56) (xy 162.56 35.56)
 		)
 		(stroke
 			(width 0)
@@ -2299,6 +2355,16 @@
 			(type default)
 		)
 		(uuid "50983beb-be09-4cb7-bf4d-587fb9a55fe0")
+	)
+	(wire
+		(pts
+			(xy 191.77 50.8) (xy 191.77 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5441d1cb-5e44-4ac2-a2d9-93873b3fc813")
 	)
 	(wire
 		(pts
@@ -2322,7 +2388,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 50.8) (xy 142.24 53.34)
+			(xy 142.24 50.8) (xy 142.24 62.23)
 		)
 		(stroke
 			(width 0)
@@ -2379,16 +2445,6 @@
 			(type default)
 		)
 		(uuid "724f782f-a2cd-4c32-9c78-cf4aabd9a1f8")
-	)
-	(wire
-		(pts
-			(xy 191.77 60.96) (xy 191.77 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79a76939-0692-4ec8-820e-4a293a18b20c")
 	)
 	(wire
 		(pts
@@ -2469,16 +2525,6 @@
 			(type default)
 		)
 		(uuid "9e128584-ed1e-477e-ad9e-d696024d2153")
-	)
-	(wire
-		(pts
-			(xy 191.77 50.8) (xy 191.77 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5a16dbc-67c1-4ce7-899f-3aacfa7e838c")
 	)
 	(wire
 		(pts
@@ -2622,16 +2668,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 60.96) (xy 142.24 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb878c13-fad1-478b-b2a5-45fe9a42037e")
-	)
-	(wire
-		(pts
 			(xy 22.86 22.86) (xy 25.4 22.86)
 		)
 		(stroke
@@ -2639,6 +2675,16 @@
 			(type default)
 		)
 		(uuid "fbb01a60-b3ac-45ac-a099-2c8108b206b2")
+	)
+	(label "GND"
+		(at 162.56 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0a70a179-f43e-479a-a7f5-845f8cf4f611")
 	)
 	(label "GND"
 		(at 133.35 83.82 0)
@@ -2791,6 +2837,88 @@
 		(uuid "fa7c7944-3f1a-43f7-a8ae-002cd2e07b56")
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 162.56 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "009abfab-dd59-4a31-862d-0fa5e7ed49b3")
+		(property "Reference" "C8"
+			(at 166.37 38.0999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 166.37 40.6399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
+			(at 163.5252 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 162.56 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "70cef080-f0f6-4650-8911-dbb05739d8e2")
+		)
+		(pin "2"
+			(uuid "00ae7436-0e78-4792-b99c-aba22f951b2e")
+		)
+		(instances
+			(project "vfo_double_freq"
+				(path "/a2d5aab2-4085-46ce-9f50-3ab9e92d01a5"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 191.77 46.99 0)
 		(unit 1)
@@ -2905,7 +3033,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 56.8452 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -3265,7 +3393,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 84.7852 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -3345,7 +3473,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "custom_footprint_library:vfo_connections"
 			(at 39.37 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -3404,88 +3532,6 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 142.24 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2ee340c9-4d9c-42b4-bc5c-9c661f4bfcd8")
-		(property "Reference" "L1"
-			(at 143.51 55.8799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "L"
-			(at 143.51 58.4199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Inductor"
-			(at 142.24 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "333c2fc5-f6aa-465e-b0b4-0352025cfcec")
-		)
-		(pin "2"
-			(uuid "c47b2418-2795-4fef-836a-090ada961dc5")
-		)
-		(instances
-			(project "vfo_double_freq"
-				(path "/a2d5aab2-4085-46ce-9f50-3ab9e92d01a5"
-					(reference "L1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
 		(at 46.99 68.58 90)
 		(unit 1)
 		(body_style 1)
@@ -3516,7 +3562,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_THT:L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm"
 			(at 46.99 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3680,7 +3726,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 36.5252 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3930,7 +3976,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_THT:L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm"
 			(at 73.66 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4010,7 +4056,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 168.91 61.2648 0)
 			(hide yes)
 			(show_name no)
@@ -4256,7 +4302,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "custom_footprint_library:0.4_pitch_resistor"
 			(at 63.5 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -4385,88 +4431,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:L")
-		(at 191.77 57.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "aa04b080-0699-4c27-a682-ca9c3000f40e")
-		(property "Reference" "L4"
-			(at 193.04 55.8799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "L"
-			(at 193.04 58.4199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 191.77 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 191.77 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Inductor"
-			(at 191.77 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1b8dde7-85a4-44f9-a9f2-2f2a45859749")
-		)
-		(pin "2"
-			(uuid "ca99c93a-6623-499d-a4a2-7eaee33466c2")
-		)
-		(instances
-			(project "vfo_double_freq"
-				(path "/a2d5aab2-4085-46ce-9f50-3ab9e92d01a5"
-					(reference "L4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 142.24 80.01 0)
 		(unit 1)
@@ -4579,7 +4543,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 121.92 67.6148 0)
 			(hide yes)
 			(show_name no)
@@ -4931,7 +4895,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D10.0mm_W2.5mm_P5.00mm"
 			(at 121.92 61.2648 0)
 			(hide yes)
 			(show_name no)

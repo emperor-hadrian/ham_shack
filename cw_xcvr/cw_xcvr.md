@@ -94,14 +94,48 @@ Good resource: https://www.scribd.com/document/606555324/Hartley-ColpittsOscilla
 
 Oscillation will occur when the loop gain is >= 1 and the phase shift is exactly 360 degrees (180 degrees with inverting amplifier).
 
-DC setting (Q point): Power = 5V. I have to figure out the output and input impedances, and set the gain to be a bit higher then 1.
+Using the figure 17 from the datasheet I picked Ic = 2mA for a Zin of 2K Ohm.
 
-Want Q point to be between V+ and Vsat. Use voltage divider base bias with much higher current then base current.
+| Parameter | Value |
+| - | - |
+| V+ | 5 V |
+| Ic | 2 mA |
+| Zin | 2 KΩ |
+| Vce | 2.6 V |
+| Rc + Re | 1.2 KΩ |
+
+<img src="bjt_small_signal_with_re.jpg"></img>
+
+Next I need to find the Q point Vce which will be between V+ and Vsat.
+
+`Vce = (V+ + Vsat) / 2 = (5 + 0.2) / 2 = 2.6 V`
+
+The remaining voltage across both Rc and Re will be 2.4 V.
+
+`Rc + Re = (V+ + Vce) / Ic = (5 - 2.6) / 0.002 = 1.2 KΩ`
+
+Now I need to find the input resistance `rπ`.
+
+`rπ = (β+1) Vt / Ic = ~100 * 0.026 / 0.002 = 1.3 KΩ`
+
+Base voltage:
+
+`Vb = Ic * Re + 0.7 V = `
+
+2N2222: Re=1K, Rc=2K, Gain=~2, Lower base bias = 1.1V, upper = 2.1V
 
 ### Counter math
 
 Bith VFOs 
-TX: 30Mcounts / 2, RX: 60Mcounts / 4 = 24 bit counter for 1 second.
+60Mcounts / 4 = 24 bit counter for 1 second.
+
+### Adjustment DAC Bit Resolution
+
+The VFOs are tuned by varicaps connected to DACs. There will be 2 DACs (for TX and RX).
+
+The best case scenario for number of bits: Widest band is 10m which is 1.7 MHz wide, maximum frequency resolution 10 Hz, `1.7 MHz / 10 Hz = 170K`, `log2(170k) = 17.35 = 18 bits`.
+
+That assumes that the VFO response is linear wrt input voltage which is not true due to how the varicaps work. Meaning that possibly much higher bit resolution will be needed to achieve fine resolution on the speepest part of the response.
 
 ## LPF, 7th order
 
